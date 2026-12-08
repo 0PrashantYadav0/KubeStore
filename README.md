@@ -1,7 +1,5 @@
 # KubeStore — Kubernetes Store Provisioning Platform
 
-> **Urumi AI SDE Internship — Round 1: System Design Assessment**
->
 > A store provisioning platform that deploys fully-functional **MedusaJS** and **WooCommerce** e-commerce stores on Kubernetes. The same Helm charts run identically on a local Kind cluster and a production VPS (k3s), differing only via Helm values.
 
 ---
@@ -15,7 +13,7 @@
 5. [Project Structure](#-project-structure)
 6. [API Reference](#-api-reference)
 7. [Makefile Commands](#-makefile-commands)
-8. [Assessment Checklist](#-assessment-checklist)
+8. [Feature Checklist](#-feature-checklist)
 
 ---
 
@@ -373,9 +371,9 @@ make frontend-build         # Production build
 
 ---
 
-## ✅ Assessment Checklist
+## ✅ Feature Checklist
 
-### Mandatory Requirements
+### Core Features
 
 | Requirement | Status | Implementation |
 |-------------|--------|----------------|
@@ -386,7 +384,7 @@ make frontend-build         # Production build
 | End-to-end order placement | Done | Seeded products, Manual Payment, checkout flow |
 | Local Kubernetes (Kind) | Done | `scripts/kind-config.yaml`, `make kind-create` |
 | Same Helm charts for production (k3s) | Done | `values-production.yaml` per chart |
-| Helm mandatory (no Kustomize) | Done | Two Helm charts + platform chart |
+| Helm only (no Kustomize) | Done | Two Helm charts + platform chart |
 | Local vs prod via Helm values only | Done | `values.yaml` / `values-local.yaml` / `values-production.yaml` |
 | K8s-native provisioning | Done | Deployments, StatefulSets, Services, Ingress, PVCs, Secrets |
 | Namespace-per-store isolation | Done | `store-{id}` namespace per store |
@@ -413,4 +411,4 @@ make frontend-build         # Production build
 
 ## 📄 License
 
-MIT — This code is for assessment purposes. Copyright belongs to the author.
+MIT

@@ -13,7 +13,7 @@
 | **Orchestration API** | Go + chi | Lightweight, fast startup, single binary, first-class Kubernetes client support |
 | **Dashboard** | React + Vite | Fast dev iteration, simple SPA for CRUD + observability |
 | **Store metadata** | BoltDB (embedded) | Zero operational overhead, survives backend restarts, no extra infra |
-| **Packaging** | Helm (mandatory) | Templated K8s manifests, values-based local/prod switching, upgrade/rollback built-in |
+| **Packaging** | Helm | Templated K8s manifests, values-based local/prod switching, upgrade/rollback built-in |
 | **E-commerce (primary)** | MedusaJS v2 | Modern headless commerce, PostgreSQL-backed, API-first, separate admin + storefront |
 | **E-commerce (secondary)** | WooCommerce | WordPress + MariaDB, well-known, proves multi-engine architecture |
 | **Ingress** | NGINX Ingress + nip.io | Works on Kind out of the box, same controller on k3s |
@@ -254,8 +254,8 @@ Helm maintains a full revision history per release. Rollback is atomic — if th
 | Helm CLI wrapper | Shell-out to Helm binary; simple but less control | Use Helm SDK (Go library) for programmatic control |
 | `nip.io` for local DNS | No `/etc/hosts` edits needed; depends on external DNS | Support custom domains with TLS in production |
 | Single-stage Docker builds | Larger images but simpler, fewer layer cache issues | Multi-stage with BuildKit cache mounts |
-| Monorepo structure | Everything in one repo for assessment; harder to version independently | Split engines into separate repos with Git submodules or a registry |
-| Manual Payment (Medusa) | Simplest checkout for assessment demo | Stripe test mode integration |
+| Monorepo structure | Everything in one repo; harder to version independently | Split engines into separate repos with Git submodules or a registry |
+| Manual Payment (Medusa) | Simplest checkout for a demo | Stripe test mode integration |
 | WordPress without WooCommerce pre-installed | WooCommerce must be activated manually after deploy | Bake WooCommerce + theme into a custom image |
 
 ---
